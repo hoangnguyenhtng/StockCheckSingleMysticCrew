@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ 'Sửa' if binder else 'Thêm' }} Binder</h2>
+<form method="post" class="form">
+  <label>Tên *</label>
+  <input name="name" value="{{ binder.name if binder else '' }}" required>
+
+  <label>Tình trạng</label>
+  <select name="condition">
+    {% set opts = ['Mới', 'Tốt', 'Đã qua sử dụng', 'Hư hỏng nhẹ'] %}
+    {% for opt in opts %}
+      <option value="{{ opt }}" {% if binder and binder.condition==opt %}selected{% endif %}>{{ opt }}</option>
+    {% endfor %}
+  </select>
+
+  <label>Chủ sở hữu</label>
+  <select name="owner_id">
+    <option value="">-- Không --</option>
+    {% for o in owners %}
+      <option value="{{ o.id }}" {% if binder and binder.owner_id==o.id %}selected{% endif %}>{{ o.name }}</option>
+    {% endfor %}
+  </select>
+
+  <div class="form-actions">
+    <button type="submit">Lưu</button>
+    <a class="button" href="{{ url_for('binders_list') }}">Hủy</a>
+  </div>
+</form>
+{% endblock %}

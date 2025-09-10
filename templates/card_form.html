@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ 'Sửa' if card else 'Thêm' }} Thẻ</h2>
+<form method="post" enctype="multipart/form-data" class="form">
+  <label>Tên Thẻ *</label>
+  <input name="name" value="{{ card.name if card else '' }}" required>
+
+  <label>Phiên bản *</label>
+  <input name="version" value="{{ card.version if card else '' }}" required>
+
+  <label>Số lượng</label>
+  <input type="number" name="quantity" min="0" value="{{ card.quantity if card else 1 }}">
+
+  <label>Tình trạng</label>
+  <select name="condition">
+    {% for c in CARD_CONDITIONS %}
+      <option value="{{ c }}" {% if card and card.condition==c %}selected{% endif %}>{{ c }}</option>
+    {% endfor %}
+  </select>
+
+  <label>Binder</label>
+  <select name="binder_id">
+    <option value="">-- Không --</option>
+    {% for b in binders %}
+      <option value="{{ b.id }}" {% if card and card.binder_id==b.id %}selected{% endif %}>{{ b.name }}</option>
+    {% endfor %}
+  </select>
+
+  <label>Hình ảnh</label>
+  {% if card and card.image_path %}
+    {% if is_url(card.image_path) %}
+      <div class="preview"><img src="{{ card.image_path }}" class="thumb"></div>
+    {% else %}
+      <div class="preview"><img src="{{ url_for('static', filename=card.image_path.split('static/')[-1]) }}" class="thumb"></div>
+    {% endif %}
+  {% endif %}
+  <input type="file" name="image" accept="image/*">
+
+  <div class="form-actions">
+    <button type="submit">Lưu</button>
+    <a class="button" href="{{ url_for('cards_list') }}">Hủy</a>
+  </div>
+</form>
+{% endblock %}

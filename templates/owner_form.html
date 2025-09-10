@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ 'Sửa' if owner else 'Thêm' }} Chủ sở hữu</h2>
+<form method="post" class="form">
+  <label>Tên *</label>
+  <input name="name" value="{{ owner.name if owner else '' }}" required>
+  <label>Ghi chú</label>
+  <textarea name="note">{{ owner.note if owner else '' }}</textarea>
+
+  <div class="form-actions">
+    <button type="submit">Lưu</button>
+    <a class="button" href="{{ url_for('owners_list') }}">Hủy</a>
+  </div>
+</form>
+{% endblock %}

@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="toolbar">
+  <form method="get">
+    <input name="q" placeholder="Tìm theo tên thẻ..." value="{{ q or '' }}">
+    <input name="version" placeholder="Phiên bản..." value="{{ version or '' }}">
+    <select name="condition">
+      <option value="">-- Tình trạng --</option>
+      {% for c in CARD_CONDITIONS %}
+        <option value="{{ c }}" {% if condition==c %}selected{% endif %}>{{ c }}</option>
+      {% endfor %}
+    </select>
+    <select name="owner_id">
+      <option value="">-- Chủ sở hữu --</option>
+      {% for o in owners %}
+        <option value="{{ o.id }}" {% if owner_id and owner_id==o.id %}selected{% endif %}>{{ o.name }}</option>
+      {% endfor %}
+    </select>
+    <select name="binder_id">
+      <option value="">-- Binder --</option>
+      {% for b in binders %}
+        <option value="{{ b.id }}" {% if binder_id and binder_id==b.id %}selected{% endif %}>{{ b.name }}</option>
+      {% endfor %}
+    </select>
+    <button type="submit">Lọc</button>
+    <a class="button" href="{{ url_for('cards_create') }}">+ Thêm Thẻ</a>
+  </form>
+</div>
+
+<table>
+  <thead>
+    <tr>
+      <th>Ảnh</th>
+      <th>Tên</th>
+      <th>Phiên bản</th>
+      <th>Tình trạng</th>
+      <th>Số lượng</th>
+      <th>Binder</th>
+      <th>Chủ sở hữu</th>
+      <th>Hành động</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for c, b, o in rows %}
+    <tr>
+      <td>
+        {% if c.image_path %}
+          {% if is_url(c.image_path) %}
+            <img src="{{ c.image_path }}" alt="card" class="thumb">
+          {% else %}
+            <img src="{{ url_for('static', filename=c.image_path.split('static/')[-1]) }}" alt="card" class="thumb">
+          {% endif %}
+        {% else %}-{% endif %}
+      </td>
+      <td>{{ c.name }}</td>
+      <td>{{ c.version }}</td>
+      <td>{{ c.condition }}</td>
+      <td>{{ c.quantity }}</td>
+      <td>{{ b.name if b else '-' }}</td>
+      <td>{{ o.name if o else '-' }}</td>
+      <td class="actions">
+        <a href="{{ url_for('cards_edit', card_id=c.id) }}">Sửa</a>
+        <form action="{{ url_for('cards_delete', card_id=c.id) }}" method="post" onsubmit="return confirm('Xóa thẻ?');">
+          <button type="submit">Xóa</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

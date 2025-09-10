@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="cards">
+  <div class="card">
+    <h2>Tổng số thẻ</h2>
+    <p class="stat">{{ total_cards }}</p>
+  </div>
+
+  <div class="card">
+    <h3>Theo Binder</h3>
+    <table>
+      <thead><tr><th>Tên Binder</th><th>Số lượng thẻ</th></tr></thead>
+      <tbody>
+        {% for id, name, count in binder_counts %}
+        <tr>
+          <td><a href="{{ url_for('cards_list', binder_id=id) }}">{{ name }}</a></td>
+          <td>{{ count }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Theo Người sở hữu</h3>
+    <table>
+      <thead><tr><th>Chủ sở hữu</th><th>Số lượng thẻ</th></tr></thead>
+      <tbody>
+        {% for id, name, count in owner_counts %}
+        <tr>
+          <td><a href="{{ url_for('cards_list', owner_id=id) }}">{{ name }}</a></td>
+          <td>{{ count }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

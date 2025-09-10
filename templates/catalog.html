@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Catalog Cards (Database toàn cục)</h2>
+<p class="muted">Tìm thẻ trong catalog đã import từ thư mục JSON, rồi thêm vào Binder của bạn.</p>
+<div class="toolbar">
+  <form method="get">
+  <input name="q" placeholder="Tên thẻ (Pikachu...)" value="{{ q or '' }}">
+  <!-- đổi tên field từ set_code -> set_q và cập nhật placeholder -->
+   
+  <input name="set_q" placeholder="Set (name / code / id)" value="{{ set_q or '' }}">
+  <input name="rarity" placeholder="Rarity (Common, Rare, ...)" value="{{ rarity or '' }}">
+  <button type="submit">Tìm</button>
+  <a class="button" href="{{ url_for('cards_list') }}">Về danh sách thẻ</a>
+</form>
+
+</div>
+
+<table>
+  <thead>
+    <tr>
+      <th>Ảnh</th>
+      <th>Tên</th>
+      <th>Set</th>
+      <th>No.</th>
+      <th>Rarity</th>
+      <th>Thêm vào Binder</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for cc in items %}
+    <tr>
+      <td>{% if cc.images_small %}<img src="{{ cc.images_small }}" class="thumb">{% else %}-{% endif %}</td>
+      <td>{{ cc.name }}</td>
+      <td>{{ cc.set_name or cc.set_code or '—' }}</td>
+      <td>{{ cc.number }}</td>
+      <td>{{ cc.rarity or '-' }}</td>
+      <td>
+        <form method="post" action="{{ url_for('catalog_add_to_binder', catalog_id=cc.id) }}">
+          <select name="binder_id" required>
+            <option value="">-- Binder --</option>
+            {% for b in binders %}
+              <option value="{{ b.id }}">{{ b.name }}</option>
+            {% endfor %}
+          </select>
+          <input type="number" name="quantity" min="1" value="1" style="width:80px">
+          <select name="condition">
+            {% set conds = ['Mint','Near Mint','Lightly Played','Played','Damaged'] %}
+            {% for c in conds %}
+              <option value="{{ c }}">{{ c }}</option>
+            {% endfor %}
+          </select>
+          <button type="submit">+ Thêm</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

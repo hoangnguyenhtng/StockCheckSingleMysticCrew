@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="toolbar">
+  <form method="get">
+    <input name="q" placeholder="Tìm chủ sở hữu..." value="{{ q or '' }}">
+    <button type="submit">Tìm</button>
+    <a class="button" href="{{ url_for('owners_create') }}">+ Thêm Chủ sở hữu</a>
+  </form>
+</div>
+
+<table>
+  <thead><tr><th>Tên</th><th>Ghi chú</th><th>Hành động</th></tr></thead>
+  <tbody>
+    {% for o in owners %}
+    <tr>
+      <td>{{ o.name }}</td>
+      <td>{{ o.note or '' }}</td>
+      <td class="actions">
+        <a href="{{ url_for('binders_list', owner_id=o.id) }}">Xem binders</a>
+        <a href="{{ url_for('owners_edit', owner_id=o.id) }}">Sửa</a>
+        <form action="{{ url_for('owners_delete', owner_id=o.id) }}" method="post" onsubmit="return confirm('Xóa?');">
+          <button type="submit">Xóa</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

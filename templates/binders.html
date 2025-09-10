@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="toolbar">
+  <form method="get">
+    <select name="owner_id">
+      <option value="">-- Lọc theo chủ sở hữu --</option>
+      {% for o in owners %}
+        <option value="{{ o.id }}" {% if owner_id and owner_id==o.id %}selected{% endif %}>{{ o.name }}</option>
+      {% endfor %}
+    </select>
+    <input name="q" placeholder="Tìm binder..." value="{{ q or '' }}">
+    <button type="submit">Lọc</button>
+    <a class="button" href="{{ url_for('binders_create') }}">+ Thêm Binder</a>
+  </form>
+</div>
+
+<table>
+  <thead><tr><th>Tên</th><th>Chủ sở hữu</th><th>Tình trạng</th><th>Hành động</th></tr></thead>
+  <tbody>
+    {% for b in binders %}
+    <tr>
+      <td>{{ b.name }}</td>
+      <td>{{ b.owner.name if b.owner else '-' }}</td>
+      <td>{{ b.condition }}</td>
+      <td class="actions">
+        <a href="{{ url_for('cards_list', binder_id=b.id) }}">Xem thẻ</a>
+        <a href="{{ url_for('binders_edit', binder_id=b.id) }}">Sửa</a>
+        <form action="{{ url_for('binders_delete', binder_id=b.id) }}" method="post" onsubmit="return confirm('Xóa binder này và các thẻ bên trong?');">
+          <button type="submit">Xóa</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
