@@ -1,24 +1,40 @@
-# Pokémon TCG Collection (Local Web App) – Dir Import Edition
+# Trading Card Collection Manager
 
-Ứng dụng web cục bộ (Flask + SQLite) để quản lý bộ sưu tập thẻ Pokémon TCG: Owners/Binder, Cards, Catalog (import từ thư mục chứa JSON sets & cards), tìm kiếm/lọc và dashboard tổng hợp.
+Local Flask and SQLite trading-card collection manager with catalog import, ownership, filtering and dashboard views.
 
-## Chạy nhanh
+Local collection tool; not a hosted multi-tenant service.
 
-cd pokemon_tcg_collection_app_dir_import
+[Original detailed guide](README.vi.md)
+
+## Key features
+
+- Manage collections, owners/binders and cards.
+- Import catalog sets/cards from JSON folders.
+- Search/filter and review summary statistics.
+
+## Repository structure
+
+| Path | Purpose |
+| --- | --- |
+| [`app.py`](app.py) | Flask entry point |
+| [`catalog_import_dirs.py`](catalog_import_dirs.py) | Catalog import utility |
+| [`templates/`](templates/) | HTML views |
+| [`static/`](static/) | Browser assets |
+| [`requirements.txt`](requirements.txt) | Dependencies |
+
+## Getting started
+
+From the repository root, use an isolated development environment and the commands appropriate for your platform.
+
+```bash
 python -m venv .venv
-# Windows: .venv\Scripts\activate
-# macOS/Linux: source .venv/bin/activate
-pip install -r requirements.txt
+# Activate .venv (Windows: .\.venv\Scripts\Activate.ps1; macOS/Linux: source .venv/bin/activate)
+python -m pip install -r requirements.txt
 python app.py
-# Mở http://127.0.0.1:5000
+```
 
-## Catalog từ thư mục JSON (sets + cards)
+Open http://127.0.0.1:5000. Use an isolated local database for experiments; do not publish personal collection databases. Existing tracked venv and database should be cleaned in a separate reviewed change.
 
-python catalog_import_dirs.py `
-  --sets-dir  "D:\datapokemon\pokemon-tcg-data\sets" `
-  --cards-dir "D:\datapokemon\pokemon-tcg-data\cards" `
-  --commit-every 300
+## Validation and maintenance
 
-Không có sets? vẫn chạy được:
-
-python catalog_import_dirs.py --cards-dir "D:\datapokemon\pokemon-tcg-data\cards"
+The README describes the existing files and documentation. Runtime behavior, dependencies and deployment readiness need to be verified in the target environment before relying on this project.
